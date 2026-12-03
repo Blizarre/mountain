@@ -96,10 +96,8 @@ fn process_events(
                         }
                         key_state.back_pressed = pressed
                     }
-                    Key::B => {
-                        if pressed {
-                            config.renderer.enable_filtering = !config.renderer.enable_filtering;
-                        }
+                    Key::B if pressed => {
+                        config.renderer.enable_filtering = !config.renderer.enable_filtering;
                     }
                     _ => (),
                 }
