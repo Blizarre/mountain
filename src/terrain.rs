@@ -12,7 +12,7 @@ impl HeightMap {
     pub fn get(&self, i: FixedInt10, j: FixedInt10) -> FixedInt10 {
         let i = Into::<usize>::into(i.floor()) & 1023;
         let j = Into::<usize>::into(j.floor()) & 1023;
-        self.0.buffer[i + self.width() * j].0.into()
+        self.0.buffer[i + self.width() * j].value().into()
     }
 
     pub fn get_interpolate(&self, i: FixedInt10, j: FixedInt10) -> FixedInt10 {
@@ -26,10 +26,10 @@ impl HeightMap {
         let j: FixedInt10 = j.fract();
         let jc = FixedInt10::from(1) - j;
 
-        let f00: FixedInt10 = self.0.buffer[i0 + self.width() * j0].0.into();
-        let f10: FixedInt10 = self.0.buffer[i1 + self.width() * j0].0.into();
-        let f01: FixedInt10 = self.0.buffer[i0 + self.width() * j1].0.into();
-        let f11: FixedInt10 = self.0.buffer[i1 + self.width() * j1].0.into();
+        let f00: FixedInt10 = self.0.buffer[i0 + self.width() * j0].value().into();
+        let f10: FixedInt10 = self.0.buffer[i1 + self.width() * j0].value().into();
+        let f01: FixedInt10 = self.0.buffer[i0 + self.width() * j1].value().into();
+        let f11: FixedInt10 = self.0.buffer[i1 + self.width() * j1].value().into();
 
         // See https://en.wikipedia.org/wiki/Bilinear_interpolation#Unit_square
         f00 * ic * jc + f10 * i * jc + f01 * ic * j + f11 * i * j
